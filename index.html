@@ -151,19 +151,17 @@
             border-image-source: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='elegantGold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FBBF24;' /%3E%3Cstop offset='100%25' style='stop-color:%23D97706;' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='96' height='96' rx='10' fill='none' stroke='url(%23elegantGold)' stroke-width='1'/%3E%3Cpath d='M 15 2 C 10 2 5 7 5 12' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 2 15 C 2 10 7 5 12 5' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 85 2 C 90 2 95 7 95 12' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 98 15 C 98 10 93 5 88 5' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 15 98 C 10 98 5 93 5 88' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 2 85 C 2 90 7 95 12 95' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 85 98 C 90 98 95 93 95 88' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Cpath d='M 98 85 C 98 90 93 95 88 95' fill='none' stroke='url(%23elegantGold)' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='6' r='2.5' fill='%23ef4444' stroke='%23FBBF24' stroke-width='0.5' /%3E%3Ccircle cx='50' cy='94' r='2.5' fill='%23ef4444' stroke='%23FBBF24' stroke-width='0.5' /%%3E%3Ccircle cx='6' cy='50' r='2.5' fill='%23ef4444' stroke='%23FBBF24' stroke-width='0.5' /%3E%3Ccircle cx='94' cy='50' r='2.5' fill='%23ef4444' stroke='%23FBBF24' stroke-width='0.5' /%3E%3C/svg%3E");
             border-image-slice: 12;
             border-image-repeat: round;
-            /* Removed box-shadow with glow */
-            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7); /* Darker, non-glowing shadow */
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7);
             position: relative;
             overflow: hidden;
             display: flex;
             align-items: center;
             padding: 0.75rem;
             gap: 0.75rem;
-            flex-direction: column; /* Mobile-first: avatar on top */
+            flex-direction: column;
             text-align: center;
         }
         
-        /* Shimmer Effect - Removed */
         .testimonial-card::before {
             content: none; 
         }
@@ -207,7 +205,6 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
             color: #ef4444; /* red-500 */
-            /* text-shadow: none; */
             font-size: 0.8rem;
         }
 
@@ -218,6 +215,40 @@
 
         /* --- REVIEW CARD STYLES END --- */
         
+        /* --- DISH CATEGORY ENHANCEMENTS --- */
+        #dish-categories {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+            padding-bottom: 1rem; /* Add padding for the glow effect */
+        }
+        .dish-category-tab {
+            transition: all 0.3s ease-in-out;
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.05);
+            color: #fff;
+        }
+        .dish-category-tab:hover:not(.active) {
+            transform: translateY(-4px);
+            background: linear-gradient(145deg, #2a2a2a, #3a3a3a);
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+        .dish-category-tab.active {
+            color: #ffffff;
+            border-color: #FBBF24; /* amber-400 */
+            transform: translateY(-4px) scale(1.05);
+            background: linear-gradient(to top, #ef4444, #d97706); /* Red-gold gradient */
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.5), 0 5px 15px rgba(0,0,0,0.6);
+        }
+        
+        /* --- DISH ITEM ANIMATION --- */
+        .dish-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
         /* --- MODAL STYLES --- */
         #modal-backdrop {
             transition: opacity 0.3s ease-in-out;
@@ -282,7 +313,7 @@
     </div>
 
     <!-- Floating Navigation Bar --><nav class="fixed top-0 left-0 w-full bg-black/50 backdrop-blur-lg shadow-lg shadow-black/50 z-50 flex items-center justify-between px-4 py-3 gap-2">
-        <img src="logob.png" alt="Sarvadnya Logo" class="h-9 w-9 rounded-full flex-shrink-0">
+        <img src="./logob.png" alt="Sarvadnya Logo" class="h-9 w-9 rounded-full flex-shrink-0">
         <div class="relative flex-grow mx-2">
             <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                 <svg class="w-4 h-4 text-white/40" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
@@ -292,6 +323,7 @@
         <div class="relative flex-shrink-0">
             <button id="lang-toggle" class="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20z"/><path d="M2 12h20"/></svg>
+                <span id="current-lang" class="text-xs font-bold">EN</span>
             </button>
             <div id="lang-dropdown" class="absolute top-full right-0 mt-2 w-32 bg-gray-900/80 backdrop-blur-lg rounded-lg shadow-xl p-2 hidden opacity-0 transform scale-95 transition-all">
                 <a href="#" class="lang-option block w-full text-left px-3 py-2 text-sm text-white/80 hover:bg-red-500/50 hover:text-white rounded" data-lang="en">English</a>
@@ -311,11 +343,11 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="fixed top-[60px] left-0 w-full bg-black/70 backdrop-blur-lg z-40 p-4 hidden opacity-0 transition-all duration-300">
         <nav class="flex flex-col gap-2">
-            <a href="#specials-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-2 rounded-lg">Today's Specials</a>
-            <a href="#occasions-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-2 rounded-lg">Occasions</a>
-            <a href="#recommendations-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-2 rounded-lg">Recommendations</a>
-            <a href="#dishes-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-2 rounded-lg">Our Dishes</a>
-            <a href="#reviews-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-2 rounded-lg">Reviews</a>
+            <a href="#specials-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-3 rounded-lg" data-translate-key="todays_specials">Today's Specials</a>
+            <a href="#occasions-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-3 rounded-lg" data-translate-key="occasion_special">Occasions</a>
+            <a href="#recommendations-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-3 rounded-lg" data-translate-key="chefs_recommendations">Recommendations</a>
+            <a href="#dishes-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-3 rounded-lg" data-translate-key="our_dishes">Our Dishes</a>
+            <a href="#reviews-section" class="nav-link text-white/80 hover:text-white hover:bg-white/10 text-center font-semibold py-3 rounded-lg" data-translate-key="review_title">Reviews</a>
         </nav>
     </div>
 
@@ -331,35 +363,41 @@
         </div>
 
         <!-- Today's Specials Section --><section id="specials-section" class="animate-on-scroll relative pt-16" style="--delay: 150ms;">
-            <h2 class="text-white text-5xl font-great-vibes text-center section-title" data-translate-key="todays_specials">Today's Specials</h2>
+            <h2 class="text-white text-4xl md:text-5xl font-great-vibes text-center section-title" data-translate-key="todays_specials">Today's Specials</h2>
              <div id="specials-scroll-container" class="flex gap-4 overflow-x-auto pb-10 -mx-4 px-4 no-scrollbar pt-4 relative">
                 <!-- Items are dynamically added here --></div>
             <p class="no-results hidden text-white/50 text-center w-full mt-4">No specials found.</p>
         </section>
 
         <!-- Occasion Special Section --><section id="occasions-section" class="animate-on-scroll relative" style="--delay: 150ms;">
-            <h2 class="text-white text-5xl font-great-vibes text-center section-title absolute w-full top-4 left-0 z-10" data-translate-key="occasion_special">Occasion Special</h2>
+            <h2 class="text-white text-4xl md:text-5xl font-great-vibes text-center section-title absolute w-full top-4 left-0 z-10" data-translate-key="occasion_special">Occasion Special</h2>
             <div class="flex gap-8 overflow-x-auto pb-10 pt-40 -mx-4 px-4 no-scrollbar relative z-20">
                 <!-- Occasion Cards are dynamically added from JS --></div>
             <p class="no-results hidden text-white/50 text-center w-full mt-4">No occasions found.</p>
         </section>
 
         <!-- Chef's Recommendations Section --><section id="recommendations-section" class="animate-on-scroll relative pt-16" style="--delay: 300ms;">
-            <h2 class="text-white text-5xl font-great-vibes text-center section-title absolute w-full top-0 left-0 z-10" data-translate-key="chefs_recommendations">Chef's Recommendations</h2>
+            <h2 class="text-white text-4xl md:text-5xl font-great-vibes text-center section-title absolute w-full top-0 left-0 z-10" data-translate-key="chefs_recommendations">Chef's Recommendations</h2>
             <div class="flex gap-4 overflow-x-auto pb-10 -mx-4 px-4 no-scrollbar pt-24 relative z-20">
                 <!-- Recommendation items are added from JS --></div>
              <p class="no-results hidden text-white/50 text-center w-full mt-4">No recommendations found.</p>
         </section>
 
         <!-- Our Dishes Section --><section id="dishes-section" class="animate-on-scroll relative pt-16" style="--delay: 450ms;">
-            <h2 class="text-white text-5xl font-great-vibes text-center section-title absolute w-full top-0 left-0 z-10" data-translate-key="our_dishes">Our Dishes</h2>
-             <div class="grid grid-cols-3 gap-4 pt-24 relative z-20">
-                <!-- Dish items are added from JS --></div>
+            <h2 class="text-white text-4xl md:text-5xl font-great-vibes text-center section-title" data-translate-key="our_dishes">Our Dishes</h2>
+            <div class="pt-12 relative z-20">
+                <div id="dish-categories" class="flex gap-4 justify-center overflow-x-auto no-scrollbar mb-8 -mx-4 px-4">
+                    <!-- Category tabs are added from JS -->
+                </div>
+                <div id="dish-items-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <!-- Dish items for the selected category are added from JS -->
+                </div>
+            </div>
              <p class="no-results hidden text-white/50 text-center w-full mt-4">No dishes found.</p>
         </section>
 
         <!-- Customer Reviews Section --><section id="reviews-section" class="animate-on-scroll relative pt-16" style="--delay: 600ms;">
-            <h2 class="text-white text-5xl font-great-vibes text-center section-title absolute w-full top-4 left-0 z-10" data-translate-key="review_title">What Our Clients Say</h2>
+            <h2 class="text-white text-4xl md:text-5xl font-great-vibes text-center section-title absolute w-full top-4 left-0 z-10" data-translate-key="review_title">What Our Clients Say</h2>
             <div class="space-y-8 pt-24 relative z-20">
                 <div id="reviews-row-1" class="flex gap-8 overflow-x-auto pb-10 -mx-4 px-4 no-scrollbar">
                     <!-- Review cards are added from JS --></div>
@@ -407,11 +445,11 @@
         // Data for dynamic content generation
         const contentData = {
             specials: [
-                { id: 'kebab', nameKey: 'kebab_platter', img: 'Shahi+Kebab' },
-                { id: 'samosa', nameKey: 'spicy_samosa', img: 'Crispy+Samosa' },
-                { id: 'thali', nameKey: 'special_thali', img: 'Royal+Thali' },
-                { id: 'lassi', nameKey: 'mango_lassi', img: 'Mango+Lassi' },
-                { id: 'gulab', nameKey: 'gulab_jamun', img: 'Gulab+Jamun' },
+                { id: 'shrikhand', nameKey: 'shrikhand', img: 'Shrikhand' },
+                { id: 'basundi', nameKey: 'basundi', img: 'Basundi' },
+                { id: 'paneer_butter', nameKey: 'paneer_butter_masala', img: 'Paneer+Butter+Masala' },
+                { id: 'matar_paneer', nameKey: 'matar_paneer', img: 'Matar+Paneer' },
+                { id: 'kaju_curry', nameKey: 'kaju_curry', img: 'Kaju+Curry' },
             ],
             occasions: [
                 { id: 'wedding', nameKey: 'wedding_name', img: 'Wedding+Feast' },
@@ -422,23 +460,37 @@
                 { id: 'reception', nameKey: 'reception_name', img: 'Grand+Reception' },
             ],
             recommendations: [
-                { id: 'soup', nameKey: 'manchow_soup', img: 'Hot+Soup' },
-                { id: 'kheer', nameKey: 'rice_kheer', img: 'Sweet+Kheer' },
-                { id: 'pakora', nameKey: 'mix_veg_pakora', img: 'Crispy+Pakora' },
+                { id: 'mix_veg', nameKey: 'mix_veg', img: 'Mix+Veg' },
+                { id: 'aalu_matar', nameKey: 'aalu_matar', img: 'Aalu+Matar' },
+                { id: 'samosa', nameKey: 'samosa', img: 'Samosa' },
+                { id: 'veg_pulao', nameKey: 'veg_pulao', img: 'Veg+Pulao' },
                 { id: 'dosa', nameKey: 'masala_dosa', img: 'Masala+Dosa' },
-                { id: 'icecream', nameKey: 'kesar_pista', img: 'Kesar+IceCream' },
             ],
-            dishes: [
-                { name: 'Paneer Tikka', img: 'Paneer+Tikka' },
-                { name: 'Veg Biryani', img: 'Veg+Biryani' },
-                { name: 'Chole Bhature', img: 'Chole+Bhature' },
-                { name: 'Malai Kofta', img: 'Malai+Kofta' },
-                { name: 'Dal Makhani', img: 'Dal+Makhani' },
-                { name: 'Jalebi', img: 'Hot+Jalebi' },
-                { name: 'Veg Pulao', img: 'Veg+Pulao' },
-                { name: 'Butter Naan', img: 'Butter+Naan' },
-                { name: 'Rasgulla', img: 'Rasgulla' },
-                { name: 'Boondi Raita', img: 'Boondi+Raita' }
+            dishCategories: [
+                { id: 'breads', nameKey: 'cat_breads', icon: '🫓', dishes: [
+                    { nameKey: 'd_gahu_poli', img: 'Poli' }, { nameKey: 'd_jwari_bhakri', img: 'Bhakri' }, { nameKey: 'd_bajri_bhakri', img: 'Bhakri' }
+                ]},
+                { id: 'rice', nameKey: 'cat_rice', icon: '🍚', dishes: [
+                    { nameKey: 'd_plain_rice', img: 'Rice' }, { nameKey: 'd_varan_bhat', img: 'Varan+Bhat' }, { nameKey: 'd_jeera_rice', img: 'Jeera+Rice' }, { nameKey: 'd_masala_bhat', img: 'Masala+Bhat' }, { nameKey: 'd_dal_khichdi', img: 'Khichdi' }
+                ]},
+                { id: 'curries', nameKey: 'cat_curries', icon: '🥬', dishes: [
+                    { nameKey: 'd_batata_bhaji', img: 'Aloo+Sabzi' }, { nameKey: 'd_cabbage_matar', img: 'Cabbage+Fry' }, { nameKey: 'mix_veg', img: 'Mix+Veg' }, { nameKey: 'aalu_matar', img: 'Aloo+Matar' }, { nameKey: 'd_vangi_batata', img: 'Baingan+Aloo' }, { nameKey: 'paneer_butter_masala', img: 'Paneer+Butter' }, { nameKey: 'kaju_curry', img: 'Kaju+Curry' }, { nameKey: 'd_chana_masala', img: 'Chole' }, { nameKey: 'matar_paneer', img: 'Matar+Paneer' }
+                ]},
+                { id: 'fry_side', nameKey: 'cat_fry_side', icon: '🧆', dishes: [
+                    { nameKey: 'd_papad', img: 'Papad' }, { nameKey: 'd_masala_papad', img: 'Masala+Papad' }, { nameKey: 'd_bhaji', img: 'Bhaji' }, { nameKey: 'd_sev_bhaji', img: 'Sev+Bhaji' }, { nameKey: 'd_khari_boondi', img: 'Boondi' }
+                ]},
+                { id: 'snacks', nameKey: 'cat_snacks', icon: '🍠', dishes: [
+                    { nameKey: 'samosa', img: 'Samosa' }, { nameKey: 'd_veg_pakoda', img: 'Pakoda' }, { nameKey: 'd_dahi_vada', img: 'Dahi+Vada' }
+                ]},
+                { id: 'sweets', nameKey: 'cat_sweets', icon: '🍬', dishes: [
+                    { nameKey: 'shrikhand', img: 'Shrikhand' }, { nameKey: 'd_puranpoli', img: 'Puranpoli' }, { nameKey: 'd_gulabjamun', img: 'Gulabjamun' }, { nameKey: 'basundi', img: 'Basundi' }, { nameKey: 'd_rasgulla', img: 'Rasgulla' }, { nameKey: 'd_balushahi', img: 'Balushahi' }, { nameKey: 'd_jalebi', img: 'Jalebi' }, { nameKey: 'd_gajar_halwa', img: 'Gajar+Halwa' }, { nameKey: 'd_boondi', img: 'Boondi' }, { nameKey: 'd_barfi', img: 'Barfi' }, { nameKey: 'd_motichoor_laddu', img: 'Laddu' }
+                ]},
+                { id: 'salad', nameKey: 'cat_salad', icon: '🥗', dishes: [
+                    { nameKey: 'd_cucumber_salad', img: 'Salad' }, { nameKey: 'd_carrot_salad', img: 'Salad' }, { nameKey: 'd_sprouts_salad', img: 'Sprouts' }, { nameKey: 'd_dahi_kanda_raita', img: 'Raita' }
+                ]},
+                { id: 'drinks', nameKey: 'cat_drinks', icon: '🥛', dishes: [
+                    { nameKey: 'd_taak', img: 'Buttermilk' }, { nameKey: 'd_mattha', img: 'Mattha' }, { nameKey: 'd_limbu_sarbat', img: 'Lemonade' }, { nameKey: 'd_aamras', img: 'Aamras' }
+                ]}
             ],
             reviews: [
                 { quoteKey: 'review_quote_1', authorKey: 'review_author_name_1', roleKey: 'review_author_designation_1' },
@@ -469,8 +521,8 @@
                 wedding_name: 'Wedding Special', ceremony_name: 'Ceremony Special', birthday_name: 'Birthday Special',
                 gettogether_name: 'Get-Together', haldi_name: 'Haldi Special', reception_name: 'Reception',
                 occasion_subtitle: 'Occasion Special', view_details_btn: 'View Details',
-                kebab_platter: 'Kebab Platter', spicy_samosa: 'Spicy Samosa', special_thali: 'Special Thali', mango_lassi: 'Mango Lassi', gulab_jamun: 'Gulab Jamun',
-                manchow_soup: 'Manchow Soup', rice_kheer: 'Rice Kheer', mix_veg_pakora: 'Mix Veg Pakora', masala_dosa: 'Masala Dosa', kesar_pista: 'Kesar Pista',
+                shrikhand: 'Shrikhand', basundi: 'Basundi', paneer_butter_masala: 'Paneer Butter Masala', matar_paneer: 'Matar Paneer', kaju_curry: 'Kaju Curry',
+                mix_veg: 'Mix Veg', aalu_matar: 'Aalu Matar', samosa: 'Samosa', veg_pulao: 'Veg Pulao', masala_dosa: 'Masala Dosa',
                 review_title: 'What Our Clients Say',
                 review_quote_1: '"An absolutely unforgettable culinary experience!"', review_author_name_1: '- Priya Sharma', review_author_designation_1: 'Wedding Client',
                 review_quote_2: '"The food for our corporate event was simply divine."', review_author_name_2: '- Sameer Verma', review_author_designation_2: 'Corporate Event',
@@ -484,7 +536,9 @@
                 gettogether_desc: 'Casual, comforting, and full of flavor. Our get-together packages are perfect for family reunions, friendly gatherings, and making memories.',
                 haldi_desc: 'Bright, traditional, and auspicious. Our Haldi ceremony menu features classic dishes that perfectly complement the vibrant atmosphere of the event.',
                 reception_desc: 'An elegant and sophisticated spread for your grand reception. Impress your guests with a wide variety of gourmet dishes and impeccable service.',
-                modal_starters: 'Starters', modal_main_course: 'Main Course', modal_desserts: 'Desserts', book_package: 'Book This Package'
+                modal_starters: 'Starters', modal_main_course: 'Main Course', modal_desserts: 'Desserts', book_package: 'Book This Package',
+                cat_breads: 'Breads', cat_rice: 'Rice', cat_curries: 'Curries', cat_fry_side: 'Fry/Side Dish', cat_snacks: 'Snacks', cat_sweets: 'Sweets', cat_salad: 'Salad/Raita', cat_drinks: 'Drinks',
+                d_gahu_poli: 'Wheat Poli', d_jwari_bhakri: 'Jowar Bhakri', d_bajri_bhakri: 'Bajra Bhakri', d_plain_rice: 'Plain Rice', d_varan_bhat: 'Varan Bhat', d_jeera_rice: 'Jeera Rice', d_masala_bhat: 'Masala Bhat', d_dal_khichdi: 'Dal Khichdi', d_batata_bhaji: 'Potato Curry', d_cabbage_matar: 'Cabbage Peas', d_vangi_batata: 'Brinjal Potato', d_chana_masala: 'Chana Masala', d_papad: 'Papad (Roasted/Fried)', d_masala_papad: 'Masala Papad', d_bhaji: 'Bhaji (Onion, Potato, Chilli)', d_sev_bhaji: 'Sev Bhaji', d_khari_boondi: 'Khari Boondi', d_veg_pakoda: 'Veg Pakoda', d_dahi_vada: 'Dahi Vada', d_puranpoli: 'Puran Poli', d_gulabjamun: 'Gulabjamun', d_rasgulla: 'Rasgulla', d_balushahi: 'Balushahi', d_jalebi: 'Jalebi', d_gajar_halwa: 'Gajar Halwa', d_boondi: 'Boondi', d_barfi: 'Barfi', d_motichoor_laddu: 'Motichoor Laddu', d_cucumber_salad: 'Cucumber Salad', d_carrot_salad: 'Carrot Salad', d_sprouts_salad: 'Sprouts Salad', d_dahi_kanda_raita: 'Onion Raita', d_taak: 'Buttermilk', d_mattha: 'Spiced Buttermilk', d_limbu_sarbat: 'Lemonade', d_aamras: 'Aamras (Seasonal)',
             },
             hi: {
                 preloader_subtitle: 'अविस्मरणीय अनुभव तैयार करना',
@@ -496,8 +550,8 @@
                 wedding_name: 'शादी विशेष', ceremony_name: 'समारोह विशेष', birthday_name: 'जन्मदिन विशेष',
                 gettogether_name: 'गेट-टुगेदर', haldi_name: 'हल्दी विशेष', reception_name: 'रिसेप्शन',
                 occasion_subtitle: 'अवसर विशेष', view_details_btn: 'विवरण देखें',
-                kebab_platter: 'कबाब प्लेटर', spicy_samosa: 'मसालेदार समोसा', special_thali: 'विशेष थाली', mango_lassi: 'मैंगो लस्सी', gulab_jamun: 'गुलाब जामुन',
-                manchow_soup: 'मनचाउ सूप', rice_kheer: 'चावल की खीर', mix_veg_pakora: 'मिक्स वेज पकोड़ा', masala_dosa: 'मसाला डोसा', kesar_pista: 'केसर पिस्ता',
+                shrikhand: 'श्रीखंड', basundi: 'बासुंदी', paneer_butter_masala: 'पनीर बटर मसाला', matar_paneer: 'मटर पनीर', kaju_curry: 'काजू करी',
+                mix_veg: 'मिक्स वेज', aalu_matar: 'आलू मटर', samosa: 'समोसा', veg_pulao: 'वेज पुलाव', masala_dosa: 'मसाला डोसा',
                 review_title: 'हमारे ग्राहक क्या कहते हैं',
                 review_quote_1: '"एक बिल्कुल अविस्मरणीय पाक अनुभव!"', review_author_name_1: '- प्रिया शर्मा', review_author_designation_1: 'वेडिंग क्लाइंट',
                 review_quote_2: '"हमारे कॉर्पोरेट कार्यक्रम के लिए भोजन बस दिव्य था।"', review_author_name_2: '- समीर वर्मा', review_author_designation_2: 'कॉर्पोरेट कार्यक्रम',
@@ -506,12 +560,14 @@
                 review_quote_5: '"उन्होंने हमारे गेट-टुगेदर को खास बना दिया। हर व्यंजन हिट था।"', review_author_name_5: '- आयशा खान', review_author_designation_5: 'गेट-टुगेदर',
                 review_quote_6: '"वास्तव में पेशेवर और स्वाद प्रामाणिक था। 5 सितारे!"', review_author_name_6: '- विक्रम राठौड़', review_author_designation_6: 'वेडिंग क्लाइंट',
                 wedding_desc: 'आपके जीवन के सबसे महत्वपूर्ण दिन के लिए एक भव्य दावत। हम एक शाही पाक अनुभव प्रदान करते हैं जिसे आपके मेहमान हमेशा याद रखेंगे।',
-                ceremony_desc: 'स्वादिष्ट व्यंजनों के साथ अपने पवित्र मिलन का जश्न मनाएं। हमारा मेनू आपके समारोह में सुंदरता और स्वाद का स्पर्श जोड़ने के لیے تیار کیا گیا ہے۔',
-                birthday_desc: 'बच्चों से लेकर बड़ों तक, हमारे जन्मदिन पार्टी मेनू मज़ेदार, स्वादिष्ट और सभी स्वादों को पूरा करने के لیے डिज़ाइन किए गए हैं। आइए उत्सव को और खास बनाएं!',
+                ceremony_desc: 'स्वादिष्ट व्यंजनों के साथ अपने पवित्र मिलन का जश्न मनाएं। हमारा मेनू आपके समारोह में सुंदरता और स्वाद का स्पर्श जोड़ने के लिए तैयार किया गया है।',
+                birthday_desc: 'बच्चों से लेकर बड़ों तक, हमारे जन्मदिन पार्टी मेनू मज़ेदार, स्वादिष्ट और सभी स्वादों को पूरा करने के लिए डिज़ाइन किए गए हैं। आइए उत्सव को और खास बनाएं!',
                 gettogether_desc: 'आकस्मिक, आरामदायक और स्वाद से भरपूर। हमारे गेट-टुगेदर पैकेज पारिवारिक पुनर्मिलन, मैत्रीपूर्ण समारोहों और यादें बनाने के लिए एकदम सही हैं।',
                 haldi_desc: 'उज्ज्वल, पारंपरिक और शुभ। हमारे हल्दी समारोह मेनू में क्लासिक व्यंजन हैं जो कार्यक्रम के जीवंत वातावरण को पूरी तरह से पूरक करते हैं।',
                 reception_desc: 'आपके भव्य स्वागत के लिए एक सुरुचिपूर्ण और परिष्कृत प्रसार। विभिन्न प्रकार के रुचिकर व्यंजनों और त्रुटिहीन सेवा से अपने मेहमानों को प्रभावित करें।',
-                modal_starters: 'स्टार्टर्स', modal_main_course: 'मुख्य भोजन', modal_desserts: 'मिठाइयाँ', book_package: 'यह पैकेज बुक करें'
+                modal_starters: 'स्टार्टर्स', modal_main_course: 'मुख्य भोजन', modal_desserts: 'मिठाइयाँ', book_package: 'यह पैकेज बुक करें',
+                cat_breads: 'रोटी/भाकरी', cat_rice: 'चावल', cat_curries: 'सब्जियां', cat_fry_side: 'फ्राई/साइड डिश', cat_snacks: 'स्नैक्स/स्टार्टर', cat_sweets: 'मिठाइयां', cat_salad: 'सलाद/रायता', cat_drinks: 'पेय',
+                d_gahu_poli: 'गेहूं की पोली', d_jwari_bhakri: 'ज्वार की भाकरी', d_bajri_bhakri: 'बाजरे की भाकरी', d_plain_rice: 'सादा चावल', d_varan_bhat: 'वरण भात', d_jeera_rice: 'जीरा राइस', d_masala_bhat: 'मसाला भात', d_dal_khichdi: 'दाल खिचड़ी', d_batata_bhaji: 'आलू की सब्जी', d_cabbage_matar: 'पत्तागोभी मटर', d_vangi_batata: 'बैंगन आलू', d_chana_masala: 'चना मसाला', d_papad: 'पापड़ (भुना/तला हुआ)', d_masala_papad: 'मसाला पापड़', d_bhaji: 'भजी (प्याज, आलू, मिर्च)', d_sev_bhaji: 'सेव भाजी', d_khari_boondi: 'खारी बूंदी', d_veg_pakoda: 'वेज पकोड़ा', d_dahi_vada: 'दही वड़ा', d_puranpoli: 'पुरण पोली', d_gulabjamun: 'गुलाबजामुन', d_rasgulla: 'रसगुल्ला', d_balushahi: 'बालूशाही', d_jalebi: 'जलेबी', d_gajar_halwa: 'गाजर का हलवा', d_boondi: 'बूंदी', d_barfi: 'बर्फी', d_motichoor_laddu: 'मोतीचूर लड्डू', d_cucumber_salad: 'ककड़ी का सलाद', d_carrot_salad: 'गाजर का सलाद', d_sprouts_salad: 'अंकुरित सलाद', d_dahi_kanda_raita: 'प्याज का रायता', d_taak: 'छाछ', d_mattha: 'मसाला छाछ', d_limbu_sarbat: 'नींबू शरबत', d_aamras: 'आमरस (मौसमी)',
             },
             mr: {
                 preloader_subtitle: 'अविस्मरणीय अनुभव तयार करणे',
@@ -523,8 +579,8 @@
                 wedding_name: 'लग्न विशेष', ceremony_name: 'समारंभ विशेष', birthday_name: 'वाढदिवस विशेष',
                 gettogether_name: 'गेट-टुगेदर', haldi_name: 'हळद विशेष', reception_name: 'रिसेप्शन',
                 occasion_subtitle: 'प्रसंग विशेष', view_details_btn: 'तपशील पहा',
-                kebab_platter: 'कबाब प्लॅटर', spicy_samosa: 'मसालेदार सामोसा', special_thali: 'विशेष थाळी', mango_lassi: 'मँगो लस्सी', gulab_jamun: 'गुलाब जामुन',
-                manchow_soup: 'मनचाऊ सूप', rice_kheer: 'तांदळाची खीर', mix_veg_pakora: 'मिक्स व्हेज पकोडा', masala_dosa: 'मसाला डोसा', kesar_pista: 'केशर पिस्ता',
+                shrikhand: 'श्रीखंड', basundi: 'बासुंदी', paneer_butter_masala: 'पनीर बटर मसाला', matar_paneer: 'मटार पनीर', kaju_curry: 'काजू करी',
+                mix_veg: 'मिक्स व्हेज', aalu_matar: 'आलू मटार', samosa: 'समोसा', veg_pulao: 'व्हेज पुलाव', masala_dosa: 'मसाला डोसा',
                 review_title: 'आमचे ग्राहक काय म्हणतात',
                 review_quote_1: '"एक अविस्मरणीय स्वयंपाकाचा अनुभव!"', review_author_name_1: '- प्रिया शर्मा', review_author_designation_1: 'वेडिंग क्लायंट',
                 review_quote_2: '"आमच्या कॉर्पोरेट कार्यक्रमासाठी जेवण फक्त दैवी होते."', review_author_name_2: '- समीर वर्मा', review_author_designation_2: 'कॉर्पोरेट कार्यक्रम',
@@ -538,7 +594,9 @@
                 gettogether_desc: 'अनौपचारिक, आरामदायक आणि चवीने परिपूर्ण. आमचे गेट-टुगेदर पॅकेजेस कौटुंबिक पुनर्मिलन, मैत्रीपूर्ण संमेलने आणि आठवणी तयार करण्यासाठी योग्य आहेत.',
                 haldi_desc: 'उजळ, पारंपारिक आणि शुभ. आमच्या हळदी समारंभाच्या मेनूमध्ये क्लासिक पदार्थ आहेत जे कार्यक्रमाच्या उत्साही वातावरणाला उत्तम प्रकारे पूरक आहेत।',
                 reception_desc: 'तुमच्या भव्य स्वागतासाठी एक मोहक आणि अत्याधुनिक मेजवानी. विविध प्रकारच्या स्वादिष्ट पदार्थांनी आणि उत्तम सेवेने तुमच्या पाहुण्यांना प्रभावित करा।',
-                modal_starters: 'स्टार्टर्स', modal_main_course: 'मुख्य जेवण', modal_desserts: 'मिठाई', book_package: 'हे पॅकेज बुक करा'
+                modal_starters: 'स्टार्टर्स', modal_main_course: 'मुख्य जेवण', modal_desserts: 'मिठाई', book_package: 'हे पॅकेज बुक करा',
+                cat_breads: 'पोल्या/भाकरी', cat_rice: 'भाताचे प्रकार', cat_curries: 'भाजीचे प्रकार', cat_fry_side: 'फ्राय/साईड डिश', cat_snacks: 'स्नॅक्स/स्टार्टर', cat_sweets: 'गोड पदार्थ', cat_salad: 'सलाड/रायता', cat_drinks: 'पेय पदार्थ',
+                d_gahu_poli: 'गहूची पोळी', d_jwari_bhakri: 'ज्वारीची भाकरी', d_bajri_bhakri: 'बाजरीची भाकरी', d_plain_rice: 'साधा भात', d_varan_bhat: 'वरण भात', d_jeera_rice: 'जिरे भात', d_masala_bhat: 'मसाला भात', d_dal_khichdi: 'डाळ खिचडी', d_batata_bhaji: 'बटाट्याची भाजी', d_cabbage_matar: 'कोबी मटार', d_vangi_batata: 'वांगी बटाटा', d_chana_masala: 'चणा मसाला', d_papad: 'पापड (भाजलेले/तळलेले)', d_masala_papad: 'मसाला पापड', d_bhaji: 'भजी (कांदा, बटाटा, मिरची)', d_sev_bhaji: 'शेव भाजी', d_khari_boondi: 'खारी बूंदी', d_veg_pakoda: 'वेज पकोडा', d_dahi_vada: 'दही वडा', d_puranpoli: 'पुरणपोळी', d_gulabjamun: 'गुलाबजाम', d_rasgulla: 'रसगुल्ला', d_balushahi: 'बालुशाही', d_jalebi: 'जिलबी', d_gajar_halwa: 'गाजर हलवा', d_boondi: 'बूंदी', d_barfi: 'बर्फी', d_motichoor_laddu: 'मोतीचूर लाडू', d_cucumber_salad: 'काकडी सलाड', d_carrot_salad: 'गाजर सलाड', d_sprouts_salad: 'मोड आलेली कडधान्य सलाड', d_dahi_kanda_raita: 'दही कांदा रायता', d_taak: 'ताक', d_mattha: 'माठ्ठा', d_limbu_sarbat: 'लिंबू सरबत', d_aamras: 'आमरस (सीझनल)',
             }
         };
 
@@ -554,6 +612,7 @@
                     this.initModals();
                     this.initScrollAnimations();
                     this.initNavMenu();
+                    this.initDishCategories();
                 },
 
                 initPreloader() {
@@ -575,7 +634,7 @@
                         </a>`;
 
                     const createOccasionHTML = (item) => `
-                        <div class="relative bg-gradient-to-br from-red-500 to-red-700 rounded-3xl p-4 pt-20 text-center shadow-lg shadow-black/40 flex-shrink-0 w-48 flex flex-col items-center filterable-item">
+                        <div class="relative bg-gradient-to-br from-red-500 to-red-700 rounded-3xl p-4 pt-20 text-center shadow-lg shadow-black/40 flex-shrink-0 w-40 sm:w-48 flex flex-col items-center filterable-item">
                             <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
                                 <div class="relative w-28 h-28">
                                     <div class="thali-border w-full h-full rounded-full">
@@ -590,18 +649,8 @@
                             <button class="view-details-btn mt-4 bg-black/30 text-white text-xs font-semibold py-2 px-4 rounded-full hover:bg-black/50 transition-colors" data-occasion="${item.id}" data-translate-key="view_details_btn">${translations[this.currentLang]['view_details_btn']}</button>
                         </div>`;
                     
-                    const createDishHTML = (item) => `
-                        <a href="#" class="relative text-center group filterable-item">
-                            <div class="relative w-full aspect-square mx-auto">
-                                <div class="w-full h-full rounded-full plate-effect">
-                                    <img src="https://placehold.co/96x96/2d1b0c/ffebd1?text=${item.img.replace(' ','+')}&font=poppins" alt="${item.name}" class="w-full h-full rounded-full object-cover">
-                                </div>
-                            </div>
-                            <span class="text-white/80 text-xs mt-2 block group-hover:text-white transition-colors">${item.name}</span>
-                        </a>`;
-
                     const createReviewHTML = (item) => `
-                        <div class="testimonial-card filterable-item w-[300px] flex-shrink-0">
+                        <div class="testimonial-card filterable-item w-[280px] sm:w-[300px] flex-shrink-0">
                              <div class="avatar-container">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-500/60" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
@@ -627,7 +676,6 @@
                     document.querySelector('#specials-scroll-container').innerHTML = contentData.specials.map(createSpecialItemHTML).join('');
                     document.querySelector('#occasions-section div.flex').innerHTML = contentData.occasions.map(createOccasionHTML).join('');
                     document.querySelector('#recommendations-section div.flex').innerHTML = contentData.recommendations.map(createSpecialItemHTML).join('');
-                    document.querySelector('#dishes-section div.grid').innerHTML = contentData.dishes.map(createDishHTML).join('');
                     document.querySelector('#reviews-row-1').innerHTML = contentData.reviews.slice(0,3).map(createReviewHTML).join('');
                     document.querySelector('#reviews-row-2').innerHTML = contentData.reviews.slice(3,6).map(createReviewHTML).join('');
                 },
@@ -642,6 +690,8 @@
                         }
                     });
                     document.getElementById('current-lang').textContent = lang.toUpperCase();
+                    // Re-render dish categories to update tab names and content
+                    this.initDishCategories();
                 },
 
                 initLanguageSwitcher() {
@@ -675,8 +725,7 @@
 
                 handleSearch(query) {
                     const spotlightContainer = document.getElementById('search-spotlight');
-                    const mainContent = document.querySelector('main');
-                    const allSections = document.querySelectorAll('section');
+                    const allSections = document.querySelectorAll('main section');
 
                     if (!query) {
                         spotlightContainer.classList.add('hidden');
@@ -688,8 +737,7 @@
                     const allDishes = [
                         ...contentData.specials,
                         ...contentData.recommendations,
-                        ...contentData.dishes.map(d => ({ ...d, id: d.name.replace(/\s+/g, '-').toLowerCase(), nameKey: d.name, img: d.name.replace(' ', '+') })),
-                        ...contentData.occasions.map(o => ({...o, id: o.id, nameKey: o.nameKey, img: o.img}))
+                        ...contentData.dishCategories.flatMap(cat => cat.dishes)
                     ];
 
                     for (const dish of allDishes) {
@@ -737,6 +785,63 @@
                         }, 300);
                     });
                 },
+
+                renderDishesForCategory(categoryId) {
+                    const grid = document.getElementById('dish-items-grid');
+                    const category = contentData.dishCategories.find(c => c.id === categoryId);
+                    
+                    grid.innerHTML = '';
+
+                    if (!category) return;
+
+                    category.dishes.forEach((item, index) => {
+                        const dishWrapper = document.createElement('div');
+                        dishWrapper.className = 'dish-item filterable-item';
+                        dishWrapper.style.transitionDelay = `${index * 60}ms`;
+
+                        dishWrapper.innerHTML = `
+                            <a href="#" class="relative text-center group">
+                                <div class="relative w-full aspect-square mx-auto">
+                                    <div class="w-full h-full rounded-full plate-effect">
+                                        <img src="https://placehold.co/96x96/2d1b0c/ffebd1?text=${item.img.replace(' ','+')}&font=poppins" alt="${translations[this.currentLang][item.nameKey]}" class="w-full h-full rounded-full object-cover">
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm mt-2 block group-hover:text-white transition-colors" data-translate-key="${item.nameKey}">${translations[this.currentLang][item.nameKey]}</span>
+                            </a>`;
+                        
+                        grid.appendChild(dishWrapper);
+
+                        setTimeout(() => {
+                            dishWrapper.style.opacity = '1';
+                            dishWrapper.style.transform = 'translateY(0)';
+                        }, 20);
+                    });
+                },
+
+                initDishCategories() {
+                    const tabsContainer = document.getElementById('dish-categories');
+                    tabsContainer.innerHTML = ''; 
+
+                    contentData.dishCategories.forEach(category => {
+                        const tab = document.createElement('button');
+                        tab.className = 'dish-category-tab px-4 py-2 text-sm font-semibold flex-shrink-0';
+                        tab.dataset.categoryId = category.id;
+                        tab.innerHTML = `<span class="mr-1.5">${category.icon}</span> <span data-translate-key="${category.nameKey}">${translations[this.currentLang][category.nameKey]}</span>`;
+                        
+                        tab.onclick = () => {
+                            tabsContainer.querySelector('.active')?.classList.remove('active');
+                            tab.classList.add('active');
+                            this.renderDishesForCategory(category.id);
+                        };
+                        tabsContainer.appendChild(tab);
+                    });
+
+                    const firstTab = tabsContainer.querySelector('.dish-category-tab');
+                    if (firstTab) {
+                        firstTab.classList.add('active');
+                        this.renderDishesForCategory(firstTab.dataset.categoryId);
+                    }
+                },
                 
                 initModals() {
                     const modal = document.getElementById('modal');
@@ -761,7 +866,7 @@
 
                         contentDiv.innerHTML = `
                             <img src="https://placehold.co/500x250/2d1b0c/ffebd1?text=${contentData.occasions.find(o=>o.id===occasionId).img.replace('+',' ')}&font=poppins" class="w-full h-48 object-cover rounded-xl mb-4">
-                            <h2 class="text-4xl font-great-vibes text-white mb-2 section-title" data-translate-key="${details.nameKey}">${translations[this.currentLang][details.nameKey]}</h2>
+                            <h2 class="text-3xl md:text-4xl font-great-vibes text-white mb-2 section-title" data-translate-key="${details.nameKey}">${translations[this.currentLang][details.nameKey]}</h2>
                             <p class="text-white/70 mb-6" data-translate-key="${details.descKey}">${translations[this.currentLang][details.descKey]}</p>
                             ${menuHTML('modal_starters', details.menu.starters)}
                             ${menuHTML('modal_main_course', details.menu.main)}
@@ -837,8 +942,14 @@
                     });
 
                     navLinks.forEach(link => {
-                        link.addEventListener('click', () => {
+                        link.addEventListener('click', (e) => {
                             hideMenu();
+                            const targetId = link.getAttribute('href');
+                            const targetElement = document.querySelector(targetId);
+                            if(targetElement) {
+                                e.preventDefault();
+                                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
                         });
                     });
 
@@ -856,5 +967,4 @@
     </script>
 </body>
 </html>
-
 
